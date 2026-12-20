@@ -1,0 +1,19 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\standby_14T_25c_state1.cir
+Start Time: Sun Dec 13 21:19:44 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 25
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 3.806 seconds.
+
+Files loaded:
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\standby_14T_25c_state1.cir
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\45nm_HP.pm
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\14t_rdss.sub
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\6t_8t_reference.sub
+
+storage_difference: V(Q,QB) =0.999962596651 at 1.9e-07
+supply_a: AVG((-I(VRAIL)-I(VLOW)) )=1.12792898016e-08 FROM 1.5e-07 TO 2e-07

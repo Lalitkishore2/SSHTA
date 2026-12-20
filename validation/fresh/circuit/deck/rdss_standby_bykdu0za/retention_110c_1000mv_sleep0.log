@@ -1,0 +1,25 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\retention_110c_1000mv_sleep0.cir
+Start Time: Sun Dec 13 21:20:40 2026
+Options:plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 110
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 0.822 seconds.
+
+Files loaded:
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\retention_110c_1000mv_sleep0.cir
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\45nm_HP.pm
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_standby_bykdu0za\14t_rdss.sub
+
+before_zero: V(QB0,Q0) =0.999720208172 at 9e-09
+before_one: V(Q1,QB1) =0.999720240073 at 9e-09
+hold_zero: V(QB0,Q0) =0.999721434462 at 1.024e-06
+hold_one: V(Q1,QB1) =0.999720241351 at 1.024e-06
+restored_zero: V(QB0,Q0) =0.999721434462 at 1.046e-06
+restored_one: V(Q1,QB1) =0.999720241351 at 1.046e-06
+read_i_zero: MIN(V(RBL0) )=0.985345005989 FROM 1.049e-06 TO 1.055e-06
+read_i_one: V(RBL1) =9.17920203847e-07 at 1.055e-06

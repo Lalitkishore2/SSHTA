@@ -13,12 +13,14 @@ import re
 import csv
 from pathlib import Path
 
-LTSPICE_BIN = r"C:\Users\LALITKO\AppData\Local\Programs\ADI\LTspice\LTspice.exe"
-MODEL_FILE = r"C:\SSHTA_Sim\models\45nm_HP.pm"
-SRAM_DIR = Path(r"c:\Users\LALITKO\Desktop\projects\research paper\validation\baseline_reproduction\sram")
+SRAM_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SRAM_DIR.parents[2]
+local_exe = Path(os.environ.get("LOCALAPPDATA", ".")) / "Programs/ADI/LTspice/LTspice.exe"
+local_model = REPO_ROOT / "local-inputs/models/45nm_HP.pm"
+LTSPICE_BIN = os.environ.get("LTSPICE_BIN", str(local_exe) if local_exe.is_file() else "LTspice")
+MODEL_FILE = os.environ.get("PTM_MODEL", str(local_model) if local_model.is_file() else "C:/SSHTA_Sim/models/45nm_HP.pm")
 NETLIST_DIR = SRAM_DIR / "netlists"
 RESULTS_DIR = SRAM_DIR / "results"
-REPO_ROOT = Path(r"c:\Users\LALITKO\Desktop\projects\research paper")
 
 TEMPERATURES_C = [25, 50, 75, 90, 110]
 VOLTAGES_V = [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]

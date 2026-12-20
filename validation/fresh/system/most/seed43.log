@@ -1,0 +1,17 @@
+======================================================
+ SSHTA OS-Level MOST Policy Simulator 
+======================================================
+
+Generating 10,000 AI memory access requests...
+Executing MOST Policy Page Migrations...
+
+--- SIMULATION RESULTS ---
+Total Memory Accesses:         10,000
+Tier 2 (Speed Bridge) Hits:    7701
+Tier 3 (Reservoir) Hits:       2299
+Total Pages Promoted (T3->T2): 573
+
+Baseline Average Latency:      80.00 ns
+SSHTA MOST Average Latency:    49.20 ns
+Overall Latency Reduction:     38.51 %
+======================================================

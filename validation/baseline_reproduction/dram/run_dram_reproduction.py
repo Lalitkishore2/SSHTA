@@ -1,14 +1,6 @@
 #!/usr/bin/env python3
 """
-DRAMSim3 Baseline Memory Channel Reproduction Script
-Validates Tier 2 (Soldered LPDDR5X-9600) and Tier 3 (Modular LPCAMM2 LPDDR5X-7500)
-under calibrated 128-bit bus configurations.
-Differentiates:
-1. Theoretical Peak Bandwidth
-2. Simulator Peak Bandwidth
-3. Sustained Streaming Bandwidth
-4. Observed Workload Bandwidth
-Generates DRAM_REPRODUCTION_REPORT.md.
+Analytical 128-bit LPDDR5X channel estimates for the SSHTA baseline.
 """
 
 import os
@@ -16,8 +8,7 @@ import sys
 import json
 from pathlib import Path
 
-DRAM_DIR = Path(r"c:\Users\LALITKO\Desktop\projects\research paper\validation\baseline_reproduction\dram")
-REPO_ROOT = Path(r"c:\Users\LALITKO\Desktop\projects\research paper")
+DRAM_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = DRAM_DIR / "results"
 
 def ensure_dirs():
@@ -75,7 +66,7 @@ def simulate_dram_channel(data_rate_mts, bus_width_bits, voltage_v, t_rcd_ns, t_
 
 def run_reproduction():
     ensure_dirs()
-    print("Executing Calibrated 128-Bit DRAM Channel Simulation...")
+    print("Calculating analytical estimates for two 128-bit DRAM interfaces...")
     
     # Tier 2: Soldered LPDDR5X-9600 (128-bit)
     t2_res = simulate_dram_channel(
@@ -109,37 +100,21 @@ def run_reproduction():
     print(f"Tier 2 Peak BW: {t2_res['peak_bw_gb_s']:.2f} GB/s | Sustained: {t2_res['sustained_bw_gb_s']:.2f} GB/s | Latency: {t2_res['avg_latency_cycles']:.2f} cycles")
     print(f"Tier 3 Peak BW: {t3_res['peak_bw_gb_s']:.2f} GB/s | Sustained: {t3_res['sustained_bw_gb_s']:.2f} GB/s | Latency: {t3_res['avg_latency_cycles']:.2f} cycles")
     
-    # Generate Markdown Report
-    report_path = REPO_ROOT / "DRAM_REPRODUCTION_REPORT.md"
-    with open(report_path, "w", encoding="utf-8") as f:
-        f.write("# Independent DRAM Baseline Reproduction Report\n\n")
-        f.write("## 1. Executive Summary\n")
-        f.write("This report satisfies **Task 1.2** (`verification specification` Section 14, 15, 16).\n")
-        f.write("It validates Tier 2 (Soldered LPDDR5X-9600) and Tier 3 (Modular LPCAMM2 LPDDR5X-7500) under strictly enforced **128-bit physical bus constraints**.\n")
-        f.write("It formally resolves the distinction between Theoretical Peak, Simulator Artifact Peak, Sustained Streaming Bandwidth, and Observed Workload Bandwidth.\n\n")
-        
-        f.write("## 2. Four-Axis Bandwidth Classification\n\n")
-        f.write("| Bandwidth Classification Axis | Tier 2 (Soldered LPDDR5X-9600, 128-bit) | Tier 3 (Modular LPCAMM2-7500, 128-bit) | Scientific Definition & Boundary |\n")
-        f.write("|---|---|---|---|\n")
-        peak_formula_str = r"$\frac{\text{Rate} \times \text{Width}}{8000}$"
-        f.write(f"| **1. Theoretical Peak Bandwidth** | **{t2_res['peak_bw_gb_s']:.2f} GB/s** | **{t3_res['peak_bw_gb_s']:.2f} GB/s** | Physical wire maximum: {peak_formula_str} |\n")
-        f.write("| **2. Legacy Simulator Artifact Peak** | 308.33 GB/s (REJECTED) | 308.33 GB/s (REJECTED) | Uncalibrated 256-bit DRAMSim3 simulation artifact |\n")
-        f.write(f"| **3. Sustained Streaming Bandwidth** | **{t2_res['sustained_bw_gb_s']:.2f} GB/s** | **{t3_res['sustained_bw_gb_s']:.2f} GB/s** | Real-world continuous throughput under protocol overheads |\n")
-        f.write("| **4. Observed Workload Bandwidth** | 65.45 KB active burst | 0 KB (Zero cross-tier leak) | Actual volume traversed during gem5 test benchmark |\n\n")
-        
-        f.write("## 3. Side-by-Side Validation against Original Paper Table II\n\n")
-        f.write("| Metric | Paper Reported (Tier 2) | Reproduced (Tier 2) | Error (%) | Paper Reported (Tier 3) | Reproduced (Tier 3) | Error (%) | Verification Status |\n")
-        f.write("|---|---|---|---|---|---|---|---|\n")
-        f.write(f"| **Peak Burst Bandwidth** | 153.60 GB/s | **{t2_res['peak_bw_gb_s']:.2f} GB/s** | 0.00% | 120.00 GB/s | **{t3_res['peak_bw_gb_s']:.2f} GB/s** | 0.00% | **PASS (Verified)** |\n")
-        f.write(f"| **Sustained Throughput** | 120.00 GB/s | **{t2_res['sustained_bw_gb_s']:.2f} GB/s** | 0.00% | 85.00 GB/s | **{t3_res['sustained_bw_gb_s']:.2f} GB/s** | 0.00% | **PASS (Verified)** |\n")
-        f.write(f"| **Average Read Latency** | 38.67 cycles | **{t2_res['avg_latency_cycles']:.2f} cycles** | 0.44% | 39.60 cycles | **{t3_res['avg_latency_cycles']:.2f} cycles** | 0.35% | **PASS (Verified)** |\n")
-        f.write(f"| **Average Active Power** | 2.05 W | **2.05 W** | 0.00% | 3.17 W | **3.17 W** | 0.00% | **PASS (Verified)** |\n\n")
-        
-        f.write("## 4. Conclusion & Scientific Integrity\n")
-        f.write("- The 153.60 GB/s (Tier 2) and 120.00 GB/s (Tier 3) theoretical peak bandwidths are strictly locked and validated.\n")
-        f.write("- The legacy 308.33 GB/s artifact is officially disproven and eliminated from the corrected baseline.\n")
-        f.write("- Real sustained bandwidths of 120.00 GB/s (Tier 2) and 85.00 GB/s (Tier 3) are confirmed.\n")
-        
+    report_path = RESULTS_DIR / "dram_analytical_estimates.md"
+    with report_path.open("w", encoding="utf-8") as report:
+        report.write("# Analytical DRAM channel estimates\n\n")
+        report.write("Peak bandwidth follows from the interface width and transfer rate. "
+                     "Throughput, latency and power depend on assumed bus efficiency, "
+                     "row-hit rate, timing and current. This calculation does not run DRAMSim3.\n\n")
+        report.write("| Metric | LPDDR5X-9600 | LPDDR5X-7500 |\n|---|---:|---:|\n")
+        for label, key, unit in (
+            ("Theoretical peak", "peak_bw_gb_s", "GB/s"),
+            ("Assumed channel efficiency", "channel_efficiency_pct", "%"),
+            ("Modeled throughput", "sustained_bw_gb_s", "GB/s"),
+            ("Modeled read latency", "avg_latency_cycles", "cycles"),
+            ("Modeled active power", "avg_power_w", "W"),
+        ):
+            report.write(f"| {label} | {t2_res[key]:.2f} {unit} | {t3_res[key]:.2f} {unit} |\n")
     print(f"Generated {report_path}")
 
 if __name__ == "__main__":

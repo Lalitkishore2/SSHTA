@@ -1,0 +1,31 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\schematic\rdss_active_4skmirb7\active_90C\14t_rdss_active.net
+Start Time: Sun Dec 13 21:21:01 2026
+Options:plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 90
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 1.008 seconds.
+
+Files loaded:
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\schematic\rdss_active_4skmirb7\active_90C\14t_rdss_active.net
+C:\Users\labuser\AppData\Local\LTspice\lib\cmp\standard.mos
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\schematic\rdss_active_4skmirb7\active_90C\45nm_HP_rdss.lib
+
+q_initial: V(Q) =0.999800741673 at 9e-10
+qb_initial: V(QB) =0.000111819975686 at 9e-10
+q_written_zero: V(Q) =4.91903265356e-05 at 2.5e-09
+qb_written_zero: V(QB) =0.999929964542 at 2.5e-09
+q_read_zero: V(Q) =3.71931710106e-05 at 4.2e-09
+qb_read_zero: V(QB) =0.999931663275 at 4.2e-09
+rbl_read_zero: MIN(V(RBL) )=0.987687766552 FROM 3e-09 TO 4e-09
+q_written_one: V(Q) =0.999929130077 at 6.5e-09
+qb_written_one: V(QB) =4.02659279644e-05 at 6.5e-09
+q_read_one: V(Q) =0.999930232763 at 8.2e-09
+qb_read_one: V(QB) =3.99610562454e-05 at 8.2e-09
+rbl_read_one: V(RBL) =2.09741529034e-07 at 8e-09
+rbl_precharged: V(RBL) =0.999709457159 at 6.99e-09
+read_delay=7.35650079836e-11 FROM 7.05e-09 TO 7.12356500798e-09

@@ -1,0 +1,81 @@
+{
+  "path": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\14t_rdss_active.asc",
+  "kind": "asc",
+  "outcome": "complete",
+  "checks_run": [
+    "symbols",
+    "layout",
+    "quality",
+    "export"
+  ],
+  "checks_skipped": [
+    {
+      "check": "syntax",
+      "reason": "not applicable to a .asc file"
+    },
+    {
+      "check": "compare",
+      "reason": "no reference supplied"
+    }
+  ],
+  "export": {
+    "ok": true,
+    "netlist": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\.ltspice-mcp\\verify\\export\\14t_rdss_active.44d10c29\\14t_rdss_active.net",
+    "sha256": "bc7771e951de531ba8bf29dd21a3af2fd5bb2f45e777b61031fcb1b8880c4310",
+    "components": 22,
+    "nets": 15,
+    "destination": "managed"
+  },
+  "render": {
+    "path": "C:\\Users\\labuser\\AppData\\Local\\ltspice-mcp\\renders\\14t_rdss_active.47a9a4f1.png",
+    "sha256": "47a9a4f16ebd81870225129b06e3390042afd85115d5b6eed5a27dc6a18c98cc",
+    "source_sha256": "44d10c291190b43cd4aa294dbd14da3b110ab7de0018580c5ffeede7d9b9e310",
+    "width": 3200,
+    "height": 1971,
+    "image_format": "png",
+    "scale": 1.5,
+    "bytes": 294162,
+    "estimated_tokens": 8410,
+    "delivery": "artifact"
+  },
+  "scene": {
+    "symbols": 14,
+    "wires": 84,
+    "flags": 56,
+    "directives": 8,
+    "bbox": [
+      24,
+      -1,
+      2125,
+      1281
+    ]
+  },
+  "observations": [
+    "Layout scan checks text by extents estimated from LTspice's font: a part's InstName, Value, Value2, SpiceModel, SpiceLine and SpiceLine2 text against what it crosses, and comments, directives and labels against each other. It does not read a symbol's own text, its pin names or an attribute in any other window.",
+    "The render draws a part's InstName, Value, Value2, SpiceModel, SpiceLine and SpiceLine2 text, and not a symbol's own text, its pin names or an attribute in any other window."
+  ],
+  "rules_run": {
+    "unresolved_symbol": 0,
+    "joined_at_crossing": 0,
+    "pin_inside_wire": 0,
+    "unjoined_crossing": 0,
+    "diagonal_wire": 0,
+    "floating_pin": 0,
+    "dangling_wire_end": 0,
+    "dangling_label": 0,
+    "duplicate_wire": 0,
+    "symbol_overlap": 0,
+    "wire_through_symbol": 0,
+    "attribute_text_overlap": 0,
+    "sheet_text_overlap": 0,
+    "shared_reference": 0,
+    "duplicate_parameter": 0,
+    "subcircuit_value_slot": 0,
+    "label_over_component": 0,
+    "text_in_symbol_body": 0,
+    "stacked_directive": 0,
+    "label_island": 0,
+    "dropped_wire": 0
+  },
+  "hint": "No problems found in the checks that ran. Not run: syntax (not applicable to a .asc file), compare (no reference supplied) This server has not been asked for the guide since it started. If you have not read it, read its core first: inspect(queries=[{\"kind\": \"guide\"}]), or api.guide() in Python. Its index names the section for this task."
+}

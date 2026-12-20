@@ -1,0 +1,40 @@
+DRAMsim3 revision, protocol registry and candidate files
+29817593b3389f1337235d63cac515024ab8fd6e
+        {"LPDDR", DRAMProtocol::LPDDR},   {"LPDDR3", DRAMProtocol::LPDDR3},
+        {"LPDDR4", DRAMProtocol::LPDDR4}, {"HBM", DRAMProtocol::HBM},
+        {"HBM2", DRAMProtocol::HBM2},     {"HMC", DRAMProtocol::HMC}};
+/home/labuser/DRAMsim3/configs/LPDDR3_8Gb_x32_1333.ini:protocol = LPDDR3
+/home/labuser/DRAMsim3/configs/LPDDR3_8Gb_x32_1600.ini:protocol = LPDDR3
+/home/labuser/DRAMsim3/configs/LPDDR3_8Gb_x32_1866.ini:protocol = LPDDR3
+/home/labuser/DRAMsim3/configs/LPDDR4_8Gb_x16_2400.ini:protocol = LPDDR4
+/home/labuser/DRAMsim3/configs/LPDDR5X_tier2_SSHTA.ini:protocol = LPDDR4
+/home/labuser/DRAMsim3/configs/LPCAMM2_tier3_SSHTA.ini:protocol = LPDDR4
+/home/labuser/DRAMsim3/configs/HBM1_4Gb_x128.ini:protocol = HBM
+/home/labuser/DRAMsim3/configs/HBM2_4Gb_x128.ini:protocol = HBM
+/home/labuser/DRAMsim3/configs/HBM2_8Gb_x128.ini:protocol = HBM
+/home/labuser/DRAMsim3/configs/HBM_4Gb_x128.ini:protocol = HBM
+gem5 revision and protocol classes
+c8222cc67a399bfc01e8658dd14b30d5bfd634f9
+class LPDDR2_S4_1066_1x32(DRAMInterface):
+class LPDDR3_1600_1x32(DRAMInterface):
+class HBM_1000_4H_1x128(DRAMInterface):
+class HBM_1000_4H_1x64(HBM_1000_4H_1x128):
+class HBM_2000_4H_1x64(DRAMInterface):
+class LPDDR5_5500_1x16_BG_BL32(DRAMInterface):
+class LPDDR5_5500_1x16_BG_BL16(LPDDR5_5500_1x16_BG_BL32):
+class LPDDR5_5500_1x16_8B_BL32(LPDDR5_5500_1x16_BG_BL32):
+class LPDDR5_6400_1x16_BG_BL32(LPDDR5_5500_1x16_BG_BL32):
+class LPDDR5_6400_1x16_BG_BL16(LPDDR5_6400_1x16_BG_BL32):
+class LPDDR5_6400_1x16_8B_BL32(LPDDR5_6400_1x16_BG_BL32):
+Standalone model source
+4:Compliant with preliminary JEDEC JESD238 specifications.
+24:    pseudo_channels: int = 16
+45:            for ch in range(self.config.pseudo_channels)
+47:        self.channel_last_rw = {ch: "R" for ch in range(self.config.pseudo_channels)}
+48:        self.channel_queue_len = {ch: 0 for ch in range(self.config.pseudo_channels)}
+83:        q_len = self.channel_queue_len[channel_id]
+Input differences
+55c55
+< channel_size = 32768
+---
+> channel_size = 8192

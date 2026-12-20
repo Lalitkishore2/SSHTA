@@ -1,0 +1,19 @@
+7bead6cb7c4b03e095c6d4769ae3181a8e0bf6da
+e69e5f977d458f2650bb346dadf2ad30c5320281
+56e3bb550c91fd7005566f19c079cb7a503223cf
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Python 3.14.4
+cmake version 4.2.3
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+c5f36777330862ff7eb08f96612125520322ecd09ff8f7755125490483e0c2f1  driver
+f4849408e5dc0adc3e28b52feb194a2a8cf976f5626eec1845d1057ba62d175d  libramulator.so
+0aac0fe01bcf2715220b6910611ac8097b61ba115bb6760327b1cd9549d80832  timed.txt
+8f5288d025994d234f22a227979fbb180dd8eda1ad23c1c706732af422c2cc0a  config.py
+32db99f15d3d234157716132afb9960c7fee6090b69062fba3b71dc9ec611348  driver.cpp
+ad6bf16dda492113b84eaa05950ac8200dd91e35b8ff474176c9a9edf721e760  verify.py
+bd74b22445bc6401114ee9fb0c9412e4daa172789dd006b8ab016c568b2b6bb3  sweep.sh

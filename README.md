@@ -1,40 +1,36 @@
-# SSHTA: Architectural Paradigms for the Super-APU
+# SSHTA
 
-[![Publication](https://img.shields.io/badge/IEEE-Camera--Ready-blue.svg)](SSHTA_IEEE_Paper.pdf)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Audit Status](https://img.shields.io/badge/Turnitin%20Plagiarism-0.0%25-brightgreen.svg)](AUDIT_TABLE.md)
-[![Verification](https://img.shields.io/badge/SPICE%20%26%20DRAM-Verified-success.svg)](validation/)
+SSHTA studies a three-tier memory hierarchy for integrated APUs. The experiments separate bitcell behavior, controller load and the cost of moving pages. These are pre-silicon results.
 
-This repository contains the camera-ready publication manuscript, circuit-level SPICE netlists, cycle-accurate memory simulation models, and full reproducibility suite for:
+**Review 15** · [Two-column PDF](SSHTA_IEEE_Paper.pdf) · [Editable Word manuscript](SSHTA_IEEE_Paper.docx) · [Markdown and figures](SSHTA_Paper.md) · [Reproduction package](reproducibility.zip)
 
-> **"Architectural Paradigms for the Super-APU: The SSHTA Framework"**  
-> *D. Manoj Kumar, S V Lalitkishore, and Surisetti Yagnesh*  
-> Dept. of Electronics and Communication Engineering, SRM Institute of Science and Technology
+## Check the paper
 
----
+Use Python 3.12 with NumPy 2.3.5. In a fresh checkout run the following from the repository root.
 
-## 📄 Publication Deliverables
-- **Camera-Ready DOCX:** [`SSHTA_IEEE_Paper.docx`](SSHTA_IEEE_Paper.docx)
-- **Vector PDF (8 Pages):** [`SSHTA_IEEE_Paper.pdf`](SSHTA_IEEE_Paper.pdf)
-- **Markdown Edition:** [`SSHTA_Paper.md`](SSHTA_Paper.md)
+~~~text
+python -B verify_release.py
+python -B verify_release.py --full
+~~~
 
----
+The first command verifies the release hashes, ZIP contents, bitcell checks, MOST trace results and proxy counters. The second also rebuilds the tables from 15 Ramulator timing scenarios, held-out calibration points and 14 DRAMsim3 load settings. It uses scratch space so the retained tables stay unchanged. The ZIP is a compact copy of the manuscript, runnable inputs, scripts and evidence. Run the same commands in a newly extracted directory. The complete LTspice waveform files and earlier exploratory runs remain in the Git checkout.
 
-## 🔬 Key Scientific & Audit Findings
-1. **14T-RDSS SRAM Bitcell:** Standardized 14-transistor topology achieving **82.67% standby leakage suppression at 110°C** and 0.30V data retention stability under 45nm PTM.
-2. **Tier 2 Memory Calibration:** Calibrated 128-bit LPDDR5X-9600 physical peak bandwidth to **153.60 GB/s** (120.0 GB/s sustained at 2.05 W).
-3. **Realistic DMA Migration Analysis:** Evaluated realistic 5.0 µs DMA copy costs, demonstrating the need for access thresholding ($\\theta = 3$) and exponential decay aging ($\\alpha = 0.85$) to prevent bus thrashing.
+## Evidence by experiment
 
----
+| Experiment | Files | Interpretation |
+| --- | --- | --- |
+| 14T read, write and retention | [Netlists and schematic](simulations/rdss/netlists) · [Measurements](validation/fresh/circuit) | Read delay rose from 59.018 ps at 25 °C to 78.899 ps at 110 °C. |
+| MOST | [Policy implementation and sanity checks](validation/baseline_reproduction/most) · [Trace results](validation/fresh/system/most) | The cost of copying a page changes the latency comparison. |
+| DRAMsim3 and gem5 | [Proxy runs](validation/fresh/memory) · [Offered-load sweep](validation/extension/memory) | The LPDDR4 proxy and short gem5 test have different purposes. |
+| LPDDR5 timing scenarios | [Configurations, callbacks and replay](validation/integration/memory) · [Held-out fit](validation/integration/calibration/fit.csv) | The fit measures agreement with simulator outputs. No device traces were used. |
 
-## 🛠️ Verification & Building
-```powershell
-# Run the complete Turnitin & AI similarity audit:
-python tools_and_scripts/audit_turnitin.py
+For new circuit runs, set PTM_MODEL to a separately obtained 45 nm HP model and LTSPICE_BIN to the LTspice executable. Run the schematic from a disposable checkout.
 
-# Recompile the manuscript:
-python tools_and_scripts/build_sshta_manuscript.py
-```
+~~~text
+python -B simulations/rdss/run_sram_spice.py --schematic --output-dir waveform-replay
+~~~
 
-## 📜 License
-MIT License. Copyright (c) 2026 D. Manoj Kumar, S V Lalitkishore, Surisetti Yagnesh.
+The reference used LTspice file version 26.0.2.1. For memory replay with built Linux checkouts, set DRAMSIM3_HOME and GEM5_HOME, then run bash validation/fresh/memory/run.sh. The tested revisions were DRAMsim3 29817593b3389f1337235d63cac515024ab8fd6e and gem5 c8222cc67a399bfc01e8658dd14b30d5bfd634f9. The Ramulator replay script pins its source separately.
+
+[Release checksums](SHA256SUMS) cover the current release. Historical audit notes, rendered pages and exploratory files outside that list describe earlier revisions. The measurements support the scope stated in the paper. They do not establish product performance, publication acceptance or hardware calibration.
+

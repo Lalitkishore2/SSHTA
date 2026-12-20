@@ -1,0 +1,33 @@
+* 14T-RDSS write, 1 us supply droop, restore, and readback of both values.
+.include "45nm_HP.pm"
+.include "14t_rdss.sub"
+.param DUT_TEMP=25 VRET=1 SLEEP_DURING_HOLD=1
+.temp {DUT_TEMP}
+VDD_SRC VDD 0 PWL(0 1 20n 1 25n {VRET} 1025n {VRET} 1030n 1)
+VWL WL 0 PWL(0 0 1n 0 1.1n 1 5n 1 5.1n 0)
+VRWL RWL 0 PWL(0 0 1049n 0 1049.1n 1 1055n 1 1055.1n 0)
+VPRE PRE 0 PWL(0 1 1047n 1 1047.1n 0 1056n 0 1056.1n 1)
+VACTIVE ACTIVE 0 PWL(0 1 10n 1 10.1n {1-SLEEP_DURING_HOLD} 1032n {1-SLEEP_DURING_HOLD} 1032.1n 1)
+VBL_ENABLE BL_ENABLE 0 PWL(0 0 6n 0 6.1n 1)
+BBL_LOW BL_LOW 0 V=V(VDD)*V(BL_ENABLE)
+BSLEEP SLEEP 0 V=V(VDD)*V(ACTIVE)
+BSLEEP_B SLEEP_B 0 V=V(VDD)*(1-V(ACTIVE))
+S0 VDD RBL0 PRE 0 PRECHARGE
+S1 VDD RBL1 PRE 0 PRECHARGE
+.model PRECHARGE SW(Ron=10 Roff=1e12 Vt=0.5)
+C0 RBL0 0 10f
+C1 RBL1 0 10f
+XZERO Q0 QB0 BL_LOW VDD WL RBL0 RWL VDD 0 SLEEP SLEEP_B RDSS14
+XONE Q1 QB1 VDD BL_LOW WL RBL1 RWL VDD 0 SLEEP SLEEP_B RDSS14
+.ic V(Q0)=1 V(QB0)=0 V(Q1)=0 V(QB1)=1
+.tran 0 1070n 0 100p
+.option plotwinsize=0
+.meas tran before_zero FIND V(QB0,Q0) AT=9n
+.meas tran before_one FIND V(Q1,QB1) AT=9n
+.meas tran hold_zero FIND V(QB0,Q0) AT=1024n
+.meas tran hold_one FIND V(Q1,QB1) AT=1024n
+.meas tran restored_zero FIND V(QB0,Q0) AT=1046n
+.meas tran restored_one FIND V(Q1,QB1) AT=1046n
+.meas tran read_i_zero MIN V(RBL0) FROM=1049n TO=1055n
+.meas tran read_i_one FIND V(RBL1) AT=1055n
+.end

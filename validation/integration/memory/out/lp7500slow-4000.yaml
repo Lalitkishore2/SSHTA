@@ -1,0 +1,442 @@
+memory_system:
+  impl: GenericDRAM
+  total_num_read_requests: 140316
+  total_num_write_requests: 59684
+  channel_mapper:
+    impl: CacheLineInterleave
+
+
+  controller:
+    -
+      impl: LPDDR5
+      id: Channel 0
+      cycles: 375141
+      row_hits: 75
+      row_misses: 3651
+      row_conflicts: 21473
+      read_row_hits: 54
+      read_row_misses: 2890
+      read_row_conflicts: 14808
+      write_row_hits: 21
+      write_row_misses: 761
+      write_row_conflicts: 6665
+      read_row_hits_core_0: 54
+      read_row_misses_core_0: 2890
+      read_row_conflicts_core_0: 14808
+      num_read_reqs: 17752
+      num_write_reqs: 7447
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17752
+      num_write_reqs_served: 7447
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2046592
+      read_queue_len: 766375
+      write_queue_len: 1265978
+      priority_queue_len: 14239
+      queue_len_avg: 5.45553
+      read_queue_len_avg: 2.0429
+      write_queue_len_avg: 3.37467
+      priority_queue_len_avg: 0.0379564
+      read_latency: 1844380
+      avg_read_latency: 103.897
+      read_throughput_MBps: 1419.18
+      write_throughput_MBps: 595.35
+      total_throughput_MBps: 2014.53
+      cas_issued: 9197
+      cas_skipped: 16002
+      act2_deadline_forced: 0
+      act2_deferred: 25122
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+    -
+      impl: LPDDR5
+      id: Channel 1
+      cycles: 375141
+      row_hits: 75
+      row_misses: 3651
+      row_conflicts: 21473
+      read_row_hits: 54
+      read_row_misses: 2890
+      read_row_conflicts: 14808
+      write_row_hits: 21
+      write_row_misses: 761
+      write_row_conflicts: 6665
+      read_row_hits_core_0: 54
+      read_row_misses_core_0: 2890
+      read_row_conflicts_core_0: 14808
+      num_read_reqs: 17752
+      num_write_reqs: 7447
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17752
+      num_write_reqs_served: 7447
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2046592
+      read_queue_len: 766375
+      write_queue_len: 1265978
+      priority_queue_len: 14239
+      queue_len_avg: 5.45553
+      read_queue_len_avg: 2.0429
+      write_queue_len_avg: 3.37467
+      priority_queue_len_avg: 0.0379564
+      read_latency: 1844380
+      avg_read_latency: 103.897
+      read_throughput_MBps: 1419.18
+      write_throughput_MBps: 595.35
+      total_throughput_MBps: 2014.53
+      cas_issued: 9197
+      cas_skipped: 16002
+      act2_deadline_forced: 0
+      act2_deferred: 25122
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+    -
+      impl: LPDDR5
+      id: Channel 2
+      cycles: 375141
+      row_hits: 78
+      row_misses: 3584
+      row_conflicts: 21116
+      read_row_hits: 43
+      read_row_misses: 2856
+      read_row_conflicts: 14470
+      write_row_hits: 35
+      write_row_misses: 728
+      write_row_conflicts: 6646
+      read_row_hits_core_0: 43
+      read_row_misses_core_0: 2856
+      read_row_conflicts_core_0: 14470
+      num_read_reqs: 17369
+      num_write_reqs: 7409
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17369
+      num_write_reqs_served: 7409
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2040759
+      read_queue_len: 758632
+      write_queue_len: 1266879
+      priority_queue_len: 15248
+      queue_len_avg: 5.43998
+      read_queue_len_avg: 2.02226
+      write_queue_len_avg: 3.37707
+      priority_queue_len_avg: 0.0406461
+      read_latency: 1806388
+      avg_read_latency: 104.001
+      read_throughput_MBps: 1388.56
+      write_throughput_MBps: 592.312
+      total_throughput_MBps: 1980.88
+      cas_issued: 9219
+      cas_skipped: 15559
+      act2_deadline_forced: 0
+      act2_deferred: 24699
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+    -
+      impl: LPDDR5
+      id: Channel 3
+      cycles: 375141
+      row_hits: 78
+      row_misses: 3584
+      row_conflicts: 21116
+      read_row_hits: 43
+      read_row_misses: 2856
+      read_row_conflicts: 14470
+      write_row_hits: 35
+      write_row_misses: 728
+      write_row_conflicts: 6646
+      read_row_hits_core_0: 43
+      read_row_misses_core_0: 2856
+      read_row_conflicts_core_0: 14470
+      num_read_reqs: 17369
+      num_write_reqs: 7409
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17369
+      num_write_reqs_served: 7409
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2040759
+      read_queue_len: 758632
+      write_queue_len: 1266879
+      priority_queue_len: 15248
+      queue_len_avg: 5.43998
+      read_queue_len_avg: 2.02226
+      write_queue_len_avg: 3.37707
+      priority_queue_len_avg: 0.0406461
+      read_latency: 1806388
+      avg_read_latency: 104.001
+      read_throughput_MBps: 1388.56
+      write_throughput_MBps: 592.312
+      total_throughput_MBps: 1980.88
+      cas_issued: 9219
+      cas_skipped: 15559
+      act2_deadline_forced: 0
+      act2_deferred: 24699
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+    -
+      impl: LPDDR5
+      id: Channel 4
+      cycles: 375141
+      row_hits: 83
+      row_misses: 3602
+      row_conflicts: 21253
+      read_row_hits: 58
+      read_row_misses: 2838
+      read_row_conflicts: 14567
+      write_row_hits: 25
+      write_row_misses: 764
+      write_row_conflicts: 6686
+      read_row_hits_core_0: 58
+      read_row_misses_core_0: 2838
+      read_row_conflicts_core_0: 14567
+      num_read_reqs: 17463
+      num_write_reqs: 7475
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17463
+      num_write_reqs_served: 7475
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2089617
+      read_queue_len: 782168
+      write_queue_len: 1292585
+      priority_queue_len: 14864
+      queue_len_avg: 5.57022
+      read_queue_len_avg: 2.085
+      write_queue_len_avg: 3.4456
+      priority_queue_len_avg: 0.0396224
+      read_latency: 1836605
+      avg_read_latency: 105.171
+      read_throughput_MBps: 1396.08
+      write_throughput_MBps: 597.588
+      total_throughput_MBps: 1993.67
+      cas_issued: 9221
+      cas_skipped: 15717
+      act2_deadline_forced: 0
+      act2_deferred: 24855
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+    -
+      impl: LPDDR5
+      id: Channel 5
+      cycles: 375141
+      row_hits: 83
+      row_misses: 3602
+      row_conflicts: 21253
+      read_row_hits: 58
+      read_row_misses: 2838
+      read_row_conflicts: 14567
+      write_row_hits: 25
+      write_row_misses: 764
+      write_row_conflicts: 6686
+      read_row_hits_core_0: 58
+      read_row_misses_core_0: 2838
+      read_row_conflicts_core_0: 14567
+      num_read_reqs: 17463
+      num_write_reqs: 7475
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17463
+      num_write_reqs_served: 7475
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2089617
+      read_queue_len: 782168
+      write_queue_len: 1292585
+      priority_queue_len: 14864
+      queue_len_avg: 5.57022
+      read_queue_len_avg: 2.085
+      write_queue_len_avg: 3.4456
+      priority_queue_len_avg: 0.0396224
+      read_latency: 1836605
+      avg_read_latency: 105.171
+      read_throughput_MBps: 1396.08
+      write_throughput_MBps: 597.588
+      total_throughput_MBps: 1993.67
+      cas_issued: 9221
+      cas_skipped: 15717
+      act2_deadline_forced: 0
+      act2_deferred: 24855
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+    -
+      impl: LPDDR5
+      id: Channel 6
+      cycles: 375141
+      row_hits: 86
+      row_misses: 3599
+      row_conflicts: 21400
+      read_row_hits: 57
+      read_row_misses: 2852
+      read_row_conflicts: 14665
+      write_row_hits: 29
+      write_row_misses: 747
+      write_row_conflicts: 6735
+      read_row_hits_core_0: 57
+      read_row_misses_core_0: 2852
+      read_row_conflicts_core_0: 14665
+      num_read_reqs: 17574
+      num_write_reqs: 7511
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17574
+      num_write_reqs_served: 7511
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2060155
+      read_queue_len: 771160
+      write_queue_len: 1273898
+      priority_queue_len: 15097
+      queue_len_avg: 5.49168
+      read_queue_len_avg: 2.05565
+      write_queue_len_avg: 3.39578
+      priority_queue_len_avg: 0.0402435
+      read_latency: 1838140
+      avg_read_latency: 104.594
+      read_throughput_MBps: 1404.95
+      write_throughput_MBps: 600.466
+      total_throughput_MBps: 2005.42
+      cas_issued: 9122
+      cas_skipped: 15963
+      act2_deadline_forced: 0
+      act2_deferred: 24998
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+    -
+      impl: LPDDR5
+      id: Channel 7
+      cycles: 375141
+      row_hits: 86
+      row_misses: 3599
+      row_conflicts: 21400
+      read_row_hits: 57
+      read_row_misses: 2852
+      read_row_conflicts: 14665
+      write_row_hits: 29
+      write_row_misses: 747
+      write_row_conflicts: 6735
+      read_row_hits_core_0: 57
+      read_row_misses_core_0: 2852
+      read_row_conflicts_core_0: 14665
+      num_read_reqs: 17574
+      num_write_reqs: 7511
+      num_maintenance_reqs: 204
+      num_read_reqs_served: 17574
+      num_write_reqs_served: 7511
+      num_maintenance_reqs_served: 204
+      num_read_reqs_forwarded: 0
+      num_write_reqs_coalesced: 0
+      queue_len: 2060155
+      read_queue_len: 771160
+      write_queue_len: 1273898
+      priority_queue_len: 15097
+      queue_len_avg: 5.49168
+      read_queue_len_avg: 2.05565
+      write_queue_len_avg: 3.39578
+      priority_queue_len_avg: 0.0402435
+      read_latency: 1838140
+      avg_read_latency: 104.594
+      read_throughput_MBps: 1404.95
+      write_throughput_MBps: 600.466
+      total_throughput_MBps: 2005.42
+      cas_issued: 9122
+      cas_skipped: 15963
+      act2_deadline_forced: 0
+      act2_deferred: 24998
+      scheduler:
+        impl: FRFCFS
+
+      refresh_manager:
+        impl: AllBank
+
+      row_policy:
+        impl: Open
+
+      addr_mapper:
+        impl: RoBaRaCoCh
+
+
+

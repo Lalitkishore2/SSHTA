@@ -1,0 +1,7 @@
+* -text
+*.raw binary
+*.gz binary
+*.zip binary
+*.part* binary
+*.odb binary
+*.gds binary

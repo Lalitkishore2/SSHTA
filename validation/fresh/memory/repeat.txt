@@ -1,0 +1,42 @@
+num_reads_done                 =        99967   # Number of read requests issued
+num_writes_done                =            0   # Number of read requests issued
+average_read_latency           =       38.674   # Average read request latency (cycles)
+average_power                  =       2045.3   # Average power (mW)
+average_bandwidth              =      308.332   # Average bandwidth
+num_reads_done                 =         6056   # Number of read requests issued
+num_writes_done                =         2656   # Number of read requests issued
+average_read_latency           =      1030.13   # Average read request latency (cycles)
+average_power                  =       2863.4   # Average power (mW)
+average_bandwidth              =      26.8707   # Average bandwidth
+num_reads_done                 =        99967   # Number of read requests issued
+num_writes_done                =            0   # Number of read requests issued
+average_read_latency           =      39.5992   # Average read request latency (cycles)
+average_power                  =       3170.3   # Average power (mW)
+average_bandwidth              =      308.332   # Average bandwidth
+num_reads_done                 =         8183   # Number of read requests issued
+num_writes_done                =         3552   # Number of read requests issued
+average_read_latency           =      1191.28   # Average read request latency (cycles)
+average_power                  =      5148.29   # Average power (mW)
+average_bandwidth              =      36.1947   # Average bandwidth
+
+info: Standard input is not a terminal, disabling listeners.
+Beginning SSHTA Super-APU System Simulation (Scaled for 16GB Host)...
+Hello world!
+Exiting @ tick 382007277 because exiting with last active thread context
+simTicks                                    382007277                       # Number of ticks simulated (Tick)
+simInsts                                         5701                       # Number of instructions simulated (Count)
+system.mem_ctrl_tier2.dram.bytesRead::total        65455                       # Number of bytes read from this memory (Byte)
+system.mem_ctrl_tier2.dram.bytesWritten::total         7160                       # Number of bytes written to this memory (Byte)
+Isolated directory /tmp/tmp.yAeAzfOdl9
+All four DRAMsim3 outputs match byte-for-byte.
+Offered records: {'READ': 70158, 'WRITE': 29842}
+dram2-legacy 38.67 cycles, 2.05 W, 99967 read and 0 write responses.
+dram2-timed 1030.13 cycles, 2.86 W, 6056 read and 2656 write responses.
+dram3-legacy 39.60 cycles, 3.17 W, 99967 read and 0 write responses.
+dram3-timed 1191.28 cycles, 5.15 W, 8183 read and 3552 write responses.
+simTicks 382007277
+simInsts 5701
+system.mem_ctrl_tier2.dram.bytesRead::total 65455
+system.mem_ctrl_tier2.dram.bytesWritten::total 7160
+system.membus.pktSize::total 72615
+Range 2 byte counters suppressed. All crossbar bytes independently accounted for by Range 1.

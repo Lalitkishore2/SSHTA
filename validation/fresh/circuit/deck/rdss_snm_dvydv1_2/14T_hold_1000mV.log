@@ -1,0 +1,14 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_snm_dvydv1_2\14T_hold_1000mV.cir
+Start Time: Sun Dec 13 21:19:28 2026
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 25
+method = trap
+Total elapsed time: 0.286 seconds.
+
+Files loaded:
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_snm_dvydv1_2\14T_hold_1000mV.cir
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_snm_dvydv1_2\45nm_HP.pm
+

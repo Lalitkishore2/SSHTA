@@ -39,8 +39,8 @@ Direct Newton iteration succeeded in finding operating point.
 Total elapsed time 0.148 seconds.
 
 Files loaded
-CUsersLALITKODesktopprojectsresearch paperNew folder8T_SleepStack8T_SleepyStack-test 3.net
-CUsersLALITKOAppDataLocalLTspicelibcmpstandard.mos
+CUserslabuserDesktopprojectsresearch paperNew folder8T_SleepStack8T_SleepyStack-test 3.net
+CUserslabuserAppDataLocalLTspicelibcmpstandard.mos
 CSSHTA_Simmodels45nm_HP.pm
 
 ileakage AVG(-I(V1) )=6.4962635965e-12 FROM 1e-08 TO 2e-08

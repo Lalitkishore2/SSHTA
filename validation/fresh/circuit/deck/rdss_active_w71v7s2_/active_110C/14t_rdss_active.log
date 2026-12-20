@@ -1,0 +1,31 @@
+LTspice 26.0.2 for Windows
+Circuit: C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_active_w71v7s2_\active_110C\14t_rdss_active.cir
+Start Time: Sun Dec 13 21:18:52 2026
+Options:plotwinsize=0
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 110
+method = trap
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 1.331 seconds.
+
+Files loaded:
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_active_w71v7s2_\active_110C\14t_rdss_active.cir
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_active_w71v7s2_\active_110C\45nm_HP.pm
+C:\Users\labuser\Desktop\projects\research paper\validation\fresh\circuit\deck\rdss_active_w71v7s2_\active_110C\14t_rdss.sub
+
+q_initial: V(Q) =0.999686658382 at 9e-10
+qb_initial: V(QB) =0.000171054133014 at 9e-10
+q_written_zero: V(Q) =7.14888265065e-05 at 2.5e-09
+qb_written_zero: V(QB) =0.999892354012 at 2.5e-09
+q_read_zero: V(Q) =5.5762611737e-05 at 4.2e-09
+qb_read_zero: V(QB) =0.999896079302 at 4.2e-09
+rbl_read_zero: MIN(V(RBL) )=0.987643957138 FROM 3e-09 TO 4e-09
+q_written_one: V(Q) =0.999891221523 at 6.5e-09
+qb_written_one: V(QB) =6.11358736933e-05 at 6.5e-09
+q_read_one: V(Q) =0.999893635511 at 8.2e-09
+qb_read_one: V(QB) =6.05087752774e-05 at 8.2e-09
+rbl_read_one: V(RBL) =2.38994459778e-07 at 8e-09
+rbl_precharged: V(RBL) =0.999602675438 at 6.99e-09
+read_delay=7.88989152118e-11 FROM 7.05e-09 TO 7.12889891521e-09

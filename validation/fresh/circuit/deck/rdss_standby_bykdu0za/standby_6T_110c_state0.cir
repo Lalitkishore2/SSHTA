@@ -1,0 +1,14 @@
+* Matched active standby at 1 V, WL and RWL low after write
+.include "45nm_HP.pm"
+.include "14t_rdss.sub"
+.include "6t_8t_reference.sub"
+.temp 110
+VRAIL VDD 0 1
+VLOW BL_LOW 0 PWL(0 0 3n 0 3.1n 1)
+VWL WL 0 PWL(0 0 1n 0 1.1n 1 2n 1 2.1n 0)
+XCELL Q QB BL_LOW VDD WL VDD 0 SRAM6
+.ic V(Q)=1 V(QB)=0
+.tran 0 200n 0 50p
+.meas tran storage_difference FIND V(QB,Q) AT=190n
+.meas tran supply_a AVG (-I(VRAIL)-I(VLOW)) FROM=150n TO=200n
+.end

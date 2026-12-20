@@ -1,0 +1,6 @@
+Running Independent Reproduction of MOST Algorithm...
+Legacy Code Reproduction (Seed 42): T2 Hits = 7772 (77.72%) | Promotions = 543 | Latency = 48.91 ns | Reduction = 38.86%
+5-Seed Statistical Mean:           T2 Hit Rate = 77.33% | Promotions = 563.0 | Latency = 49.07 ns | Reduction = 38.66%
+Physically Penalized (5.0us):      Effective Latency = 320.41 ns (Penalty = +271.50 ns/access) | Net Latency Change = -300.51%
+Bounded Capacity (100 pgs):        Promotions = 4769 | Demotions = 4669 | Effective Latency = 4784.82 ns
+Generated C:\Users\labuser\Desktop\projects\research paper\validation\fresh\system\source\validation\baseline_reproduction\most\results\most_reproduction_report.md

@@ -1,0 +1,93 @@
+{
+  "job_id": "exp_14t-rdss-active_1797177174_b2b30581",
+  "request_id": "req_1797177173_88ffadbc",
+  "job_type": "experiment",
+  "status": "completed",
+  "analysis_status": "not_requested",
+  "simulator": "ltspice",
+  "dialect": "ltspice",
+  "outcome": "complete",
+  "source": [
+    {
+      "circuit": "14t_rdss_active",
+      "path": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\14t_rdss_active.asc",
+      "dialect": "ltspice",
+      "staged_files": 4
+    },
+    {
+      "circuit": "14t_rdss_retention",
+      "path": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\14t_rdss_retention.cir",
+      "dialect": "ltspice",
+      "staged_files": 3
+    }
+  ],
+  "completeness": {
+    "declared": 2,
+    "expanded": 2,
+    "submitted": 2,
+    "produced": 2,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "reused": 0
+  },
+  "runs": {
+    "items": [
+      {
+        "case_id": "14t_rdss_active-case-0000",
+        "run_index": 0,
+        "circuit": "14t_rdss_active",
+        "status": "produced",
+        "raw": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\.ltspice-mcp\\runs\\exp_14t-rdss-active_1797177174_b2b30581\\exp_14t-rdss-active_1797177174_b2b30581_case_0.raw",
+        "log": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\.ltspice-mcp\\runs\\exp_14t-rdss-active_1797177174_b2b30581\\exp_14t-rdss-active_1797177174_b2b30581_case_0.log",
+        "other_raws": {
+          "op": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\.ltspice-mcp\\runs\\exp_14t-rdss-active_1797177174_b2b30581\\exp_14t-rdss-active_1797177174_b2b30581_case_0.op.raw"
+        },
+        "simulator_version": "LTspice 26.0.2 for Windows"
+      },
+      {
+        "case_id": "14t_rdss_retention-case-0000",
+        "run_index": 1,
+        "circuit": "14t_rdss_retention",
+        "status": "produced",
+        "raw": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\.ltspice-mcp\\runs\\exp_14t-rdss-active_1797177174_b2b30581\\exp_14t-rdss-active_1797177174_b2b30581_case_1.raw",
+        "log": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\.ltspice-mcp\\runs\\exp_14t-rdss-active_1797177174_b2b30581\\exp_14t-rdss-active_1797177174_b2b30581_case_1.log",
+        "other_raws": {
+          "op": "C:\\Users\\labuser\\AppData\\Local\\Temp\\sshta-mcp-clean1213\\.ltspice-mcp\\runs\\exp_14t-rdss-active_1797177174_b2b30581\\exp_14t-rdss-active_1797177174_b2b30581_case_1.op.raw"
+        },
+        "simulator_version": "LTspice 26.0.2 for Windows"
+      }
+    ],
+    "total": 2,
+    "returned": 2
+  },
+  "observations": [
+    {
+      "code": "subcircuit_nodes_not_saved",
+      "kind": "coverage",
+      "detail": "The raw of 14t_rdss_retention holds no node voltage inside the deck's subcircuit instances, whose bodies have nets of their own (V(xzero:left) among them), so a read of such a node finds no trace. What decides it: LTspice's 'Save subcircuit node voltages' setting, off by default, without which LTspice stores a subcircuit's inner node only where a .save names it in the build's own spelling.",
+      "evidence": {
+        "circuit": "14t_rdss_retention",
+        "example": "V(xzero:left)",
+        "instances": 2,
+        "inner_nets": 10
+      }
+    },
+    {
+      "code": "results_not_beside_sheet",
+      "kind": "provenance",
+      "detail": "The results of 14t_rdss_active.asc are in the job folder; nothing was written beside the sheet. LTspice's window opens a sheet's results from beside it, under its name, so it does not show these. jobs(action=\"place_beside_sheet\", job_id=\"exp_14t-rdss-active_1797177174_b2b30581\", case_id=...) copies a case's there.",
+      "evidence": {
+        "sheets": [
+          "14t_rdss_active.asc"
+        ]
+      }
+    }
+  ],
+  "hint": "The deck has .meas cards; read their values with analyze_results(sources=[{\"job_id\": \"exp_14t-rdss-active_1797177174_b2b30581\"}], recipes=[{\"metric\": \"measurements\"}]), or api.analyze_results in Python.",
+  "progress": {
+    "expanded": 2,
+    "terminal": 2,
+    "remaining": 0
+  }
+}

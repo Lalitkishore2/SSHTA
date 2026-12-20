@@ -18,8 +18,7 @@ import json
 from pathlib import Path
 from collections import OrderedDict
 
-MOST_DIR = Path(r"c:\Users\LALITKO\Desktop\projects\research paper\validation\baseline_reproduction\most")
-REPO_ROOT = Path(r"c:\Users\LALITKO\Desktop\projects\research paper")
+MOST_DIR = Path(__file__).resolve().parent
 RESULTS_DIR = MOST_DIR / "results"
 
 def ensure_dirs():
@@ -159,7 +158,7 @@ def run_reproduction():
         writer.writerow(["42", "Bounded_Capacity_100pg", res_bounded["t2_hits"], f"{res_bounded['t2_hit_rate']:.2f}", res_bounded["t3_hits"], res_bounded["promotions"], res_bounded["demotions"], f"{res_bounded['avg_serviced_latency_ns']:.2f}", f"{res_bounded['avg_effective_latency_ns']:.2f}", f"{res_bounded['effective_reduction_pct']:.2f}"])
         
     # Generate Markdown Report
-    report_path = REPO_ROOT / "MOST_REPRODUCTION_REPORT.md"
+    report_path = RESULTS_DIR / "most_reproduction_report.md"
     with open(report_path, "w", encoding="utf-8") as f:
         f.write("# Independent MOST Policy Reproduction & Algorithmic Audit Report\n\n")
         f.write("## 1. Executive Summary\n")

@@ -1,0 +1,12 @@
+Baseline input checks and simulator commit identities passed.
+Offered records: {'READ': 70158, 'WRITE': 29842}
+dram2-legacy 38.67 cycles, 2.05 W, 99967 read and 0 write responses.
+dram2-timed 1030.13 cycles, 2.86 W, 6056 read and 2656 write responses.
+dram3-legacy 39.60 cycles, 3.17 W, 99967 read and 0 write responses.
+dram3-timed 1191.28 cycles, 5.15 W, 8183 read and 3552 write responses.
+simTicks 382007277
+simInsts 5701
+system.mem_ctrl_tier2.dram.bytesRead::total 65455
+system.mem_ctrl_tier2.dram.bytesWritten::total 7160
+system.membus.pktSize::total 72615
+Range 2 byte counters suppressed. All crossbar bytes independently accounted for by Range 1.
